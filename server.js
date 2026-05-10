@@ -2,7 +2,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 const server = http.createServer((req, res) => {
 
@@ -11,7 +11,6 @@ const server = http.createServer((req, res) => {
         return res.end();
     }
 
-    // MANEJO DEL FORMULARIO (POST)
     if (req.method === 'POST' && req.url === '/enviar') {
 
         let body = '';
@@ -23,17 +22,16 @@ const server = http.createServer((req, res) => {
         req.on('end', () => {
             console.log('Datos recibidos:', body);
 
-            //  redirigir a confirmación
             res.writeHead(302, {
                 'Location': '/pages/confirmation'
             });
+
             res.end();
         });
 
-        return; //  IMPORTANTE
+        return;
     }
 
-    // 🔽 MANEJO NORMAL (GET)
     let urlPath = req.url;
 
     if (urlPath === '/') {
@@ -69,5 +67,5 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(PORT, () => {
-    console.log(`http://localhost:${PORT}`);
+    console.log(`Servidor corriendo en puerto ${PORT}`);
 });
